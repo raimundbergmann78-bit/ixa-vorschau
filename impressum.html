@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>IXA Smart – Previzualizare / Vorschau</title>
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="abschnitt">
+    <div class="rahmen">
+      <img src="bilder/logo-ixa.svg" alt="IXA Smart" width="240" height="100">
+      <form class="karte formular anmeldung vorschau" id="tor">
+        <h3>Previzualizare / Vorschau</h3>
+        <p>Site-ul nu este încă public. Introduceți codul primit de la IXA.<br>
+           <span class="hinweis">Die Webseite ist noch nicht öffentlich. Bitte den Code von IXA eingeben.</span></p>
+        <div class="feld">
+          <label for="cod">Cod / Code</label>
+          <input id="cod" type="text" autocomplete="off" autocapitalize="characters" required autofocus>
+        </div>
+        <button class="knopf" type="submit">Intră / Weiter</button>
+        <p class="form-hinweis" id="mesaj" role="alert" hidden></p>
+      </form>
+    </div>
+  </main>
+  <script>
+  (function () {
+    var DATE = {"salt": "6ly6d7P23AyPYMLwJRb0vQ==", "iv": "i5svpxTTCVTmfzJG", "date": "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", "runden": 250000};
+    var CHEIE = "ixa_vorschau_cod";
+    function b64(t) { return Uint8Array.from(atob(t), function (c) { return c.charCodeAt(0); }); }
+    async function decripteaza(cod) {
+      var baza = await crypto.subtle.importKey("raw", new TextEncoder().encode(cod), "PBKDF2", false, ["deriveKey"]);
+      var cheie = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: b64(DATE.salt), iterations: DATE.runden, hash: "SHA-256" },
+        baza, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+      var text = await crypto.subtle.decrypt({ name: "AES-GCM", iv: b64(DATE.iv) }, cheie, b64(DATE.date));
+      return new TextDecoder().decode(text);
+    }
+    async function incearca(cod, salveaza) {
+      try {
+        var pagina = await decripteaza(cod.trim().toUpperCase());
+        if (salveaza) { try { localStorage.setItem(CHEIE, cod.trim().toUpperCase()); } catch (e) {} }
+        document.open(); document.write(pagina); document.close();
+        return true;
+      } catch (e) { return false; }
+    }
+    var tor = document.getElementById("tor");
+    tor.addEventListener("submit", async function (ev) {
+      ev.preventDefault();
+      var mesaj = document.getElementById("mesaj");
+      mesaj.hidden = true;
+      if (!(await incearca(document.getElementById("cod").value, true))) {
+        mesaj.textContent = "Cod greșit / Code falsch."; mesaj.hidden = false;
+      }
+    });
+    var salvat = null;
+    try { salvat = localStorage.getItem(CHEIE); } catch (e) {}
+    if (salvat) { incearca(salvat, false); }
+  })();
+  </script>
+</body>
+</html>

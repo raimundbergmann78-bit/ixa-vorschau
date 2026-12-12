@@ -1,0 +1,315 @@
+/* IXA Smart – Grundgerüst
+   1 Variablen · 2 Grundlagen · 3 Kopf · 4 Start · 5 Abschnitte · 6 Formulare · 7 Fuß · 8 Rechtstexte
+   9 WhatsApp-Knopf · 10 Bewerberliste (liste.php)
+   Keine Schriften von Google laden (Datenschutz) – nur Schriften vom Gerät. */
+
+/* ---------- 1 Variablen ---------- */
+:root {
+  --tinte: #16222e;      /* dunkles Stahlblau: I und A im Logo, Startbereich, Fuß */
+  --tinte-2: #223446;
+  --signal: #f5a800;     /* Gelb: X und SMART im Logo, Knöpfe, Akzente */
+  --grund: #eef1f4;      /* Seitenhintergrund: kühles Hellgrau, passend zum Stahlblau */
+  --flaeche: #ffffff;
+  --text: #1d2730;
+  --grau: #56626c;
+  --linie: #d3d9df;
+  --breite: 1120px;
+  --schrift: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --schrift-titel: "Bahnschrift", "DIN Alternate", "Roboto Condensed", "Arial Narrow", "Segoe UI", sans-serif;
+}
+
+/* ---------- 2 Grundlagen ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--schrift);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--grund);
+}
+
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; }
+section { scroll-margin-top: 84px; }
+
+:focus-visible { outline: 3px solid var(--signal); outline-offset: 2px; }
+
+.rahmen { max-width: var(--breite); margin-inline: auto; padding-inline: 20px; }
+
+.raster { display: grid; gap: 20px; }
+.raster--weit { gap: 40px; }
+@media (min-width: 640px) { .raster--3 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) {
+  .raster--2 { grid-template-columns: repeat(2, 1fr); }
+  .raster--3 { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Platzhalter = hier fehlen noch echte Daten */
+.platzhalter { background: #ffe9a8; color: var(--text); padding: 1px 5px; border-radius: 3px; }
+
+.entwurf {
+  background: var(--signal);
+  color: var(--tinte);
+  font-size: .85rem;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 20px;
+}
+
+.knopf {
+  display: inline-block;
+  justify-self: start;
+  background: var(--signal);
+  color: var(--tinte);
+  font: inherit;
+  font-weight: 700;
+  padding: 13px 24px;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.knopf:hover { background: #ffbb1f; }
+
+/* ---------- 3 Kopf ---------- */
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--flaeche);
+  border-bottom: 1px solid var(--linie);
+}
+.kopf__innen { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-block: 10px; }
+
+.logo { display: inline-flex; margin-right: auto; }
+.logo img { display: block; height: 36px; width: auto; }
+@media (min-width: 480px) { .logo img { height: 46px; } }
+
+.navi { display: none; flex-direction: column; order: 3; width: 100%; padding-bottom: 6px; }
+.navi.offen { display: flex; }
+.navi a { padding: 10px 0; text-decoration: none; font-weight: 600; border-top: 1px solid var(--linie); }
+.navi a:hover { text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 3px; text-underline-offset: 6px; }
+
+.sprachwahl { display: flex; border: 1px solid var(--tinte); border-radius: 4px; overflow: hidden; }
+.sprachwahl button {
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  padding: 6px 8px;
+  border: 0;
+  background: var(--flaeche);
+  color: var(--tinte);
+  cursor: pointer;
+}
+.sprachwahl button + button { border-left: 1px solid var(--tinte); }
+.sprachwahl button[aria-pressed="true"] { background: var(--tinte); color: #fff; }
+
+.menue-knopf {
+  font: inherit;
+  font-size: .9rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 1px solid var(--tinte);
+  border-radius: 4px;
+  background: var(--flaeche);
+  color: var(--tinte);
+  cursor: pointer;
+}
+
+@media (min-width: 1024px) {
+  .menue-knopf { display: none; }
+  .navi { display: flex; flex-direction: row; order: 0; width: auto; gap: 22px; padding: 0; margin-right: 16px; }
+  .navi a { padding: 8px 0; border: 0; font-size: .98rem; }
+}
+
+/* ---------- 4 Start ---------- */
+.start { background: var(--tinte); color: #fff; }
+.start__innen { display: grid; gap: 32px; padding-block: 48px; }
+.start__oben { color: var(--signal); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.start h1 {
+  margin-block: 12px 18px;
+  font-family: var(--schrift-titel);
+  font-size: clamp(2.1rem, 5.6vw, 3.7rem);
+  line-height: 1.04;
+  text-transform: uppercase;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.start__text { max-width: 34em; color: #d5dce2; font-size: 1.12rem; }
+
+.wege { display: grid; gap: 14px; }
+.weg {
+  display: grid;
+  gap: 4px;
+  padding: 18px 22px;
+  background: var(--tinte-2);
+  border-left: 6px solid var(--signal);
+  color: #fff;
+  text-decoration: none;
+}
+.weg:hover { background: #2b4157; }
+.weg__label { color: var(--signal); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.weg__frage { font-family: var(--schrift-titel); font-size: 1.6rem; line-height: 1.15; }
+.weg__link { font-weight: 600; }
+.weg__link::after { content: " →"; }
+
+/* Warnstreifen unter dem Startbereich */
+.streifen { height: 10px; background: repeating-linear-gradient(-45deg, var(--signal) 0 14px, var(--tinte) 14px 28px); }
+
+@media (min-width: 900px) {
+  .start__innen { grid-template-columns: 1.25fr 1fr; align-items: center; gap: 56px; padding-block: 84px; }
+}
+
+/* ---------- 5 Abschnitte ---------- */
+.abschnitt { padding-block: 60px; }
+.abschnitt--hell { background: var(--flaeche); }
+.abschnitt--dunkel { background: var(--tinte); color: #fff; }
+
+.titel {
+  font-family: var(--schrift-titel);
+  font-size: clamp(1.7rem, 3.6vw, 2.4rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+.titel::before { content: ""; display: block; width: 48px; height: 6px; margin-bottom: 14px; background: var(--signal); }
+
+.einleitung { max-width: 40em; margin-block: 12px 28px; color: var(--grau); font-size: 1.12rem; }
+.abschnitt--dunkel .einleitung { color: #d5dce2; }
+
+.zwischentitel { margin-block: 44px 16px; font-family: var(--schrift-titel); font-size: 1.4rem; text-transform: uppercase; }
+
+.karte { background: var(--flaeche); color: var(--text); border: 1px solid var(--linie); border-radius: 6px; padding: 24px; }
+.abschnitt--hell .karte { background: var(--grund); }
+.karte h3 { margin-bottom: 8px; font-family: var(--schrift-titel); font-size: 1.4rem; line-height: 1.2; }
+.karte--leistung { border-top: 6px solid var(--signal); }   /* die zwei Leistungen: Überlassung und Vermittlung */
+.hinweis { margin-top: 20px; color: var(--grau); }
+
+.marken { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.marken li { padding: 4px 10px; border: 1px solid var(--tinte); border-radius: 3px; font-size: .9rem; font-weight: 600; }
+
+/* Ablauf: nummerierte Schritte */
+.schritte { display: grid; gap: 16px; counter-reset: schritt; }
+.schritte li { counter-increment: schritt; display: grid; grid-template-columns: 44px 1fr; gap: 2px 14px; align-content: start; }
+.schritte li::before {
+  content: counter(schritt);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--signal);
+  color: var(--tinte);
+  font-family: var(--schrift-titel);
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.schritte span { color: var(--grau); font-size: .98rem; }
+@media (min-width: 640px) { .schritte { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 900px) { .schritte { grid-template-columns: repeat(4, 1fr); } }
+
+/* Branchen-Kacheln */
+.branchen li { display: grid; gap: 4px; padding: 18px 20px; background: var(--grund); border-left: 6px solid var(--tinte); }
+.branchen strong { font-family: var(--schrift-titel); font-size: 1.25rem; line-height: 1.2; }
+.branchen span { color: var(--grau); font-size: .98rem; }
+
+/* Vorteile für Bewerber */
+.vorteile { display: grid; gap: 18px; }
+.vorteile li { display: grid; gap: 2px; padding-left: 16px; border-left: 4px solid var(--signal); }
+.vorteile span { color: #d5dce2; }
+
+/* Fakten-Liste (Über uns, Kontakt) */
+.fakten { display: grid; align-content: start; }
+.fakten div { display: grid; gap: 2px; padding-block: 12px; border-top: 1px solid var(--linie); }
+.fakten div:last-child { border-bottom: 1px solid var(--linie); }
+.fakten dt { color: var(--grau); font-size: .85rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+
+#ueber-uns p + p { margin-top: 12px; }
+
+/* ---------- 6 Formulare ---------- */
+.formular { display: grid; gap: 14px; align-content: start; }
+.feld label { display: block; margin-bottom: 4px; font-size: .92rem; font-weight: 600; }
+.feld input, .feld select, .feld textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #87929d;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--text);
+  font: inherit;
+}
+.feld textarea { resize: vertical; }
+.feldreihe { display: grid; gap: 14px; }
+@media (min-width: 480px) { .feldreihe { grid-template-columns: 1fr 1fr; } }
+
+.haken { display: flex; gap: 10px; align-items: flex-start; font-size: .92rem; }
+.haken input { width: 18px; height: 18px; margin-top: 3px; flex: none; }
+
+.form-hinweis { padding: 10px 12px; border-left: 4px solid var(--signal); background: #fff6d9; font-size: .92rem; }
+
+/* Unsichtbares Feld gegen Spam-Roboter: Menschen sehen es nicht, Roboter füllen es aus */
+.falle { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- 7 Fuß ---------- */
+.fuss { background: var(--tinte); color: #d5dce2; font-size: .95rem; padding-bottom: 64px; }   /* Platz für den WhatsApp-Knopf */
+.fuss__innen { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px; padding-block: 24px; }
+.fuss nav { display: flex; gap: 20px; }
+
+/* ---------- 8 Rechtstexte (Impressum, Datenschutz) ---------- */
+.rechtstext { max-width: 760px; }
+.rechtstext h1 { margin-bottom: 20px; font-family: var(--schrift-titel); font-size: 2.2rem; text-transform: uppercase; }
+.rechtstext h2 { margin-block: 28px 8px; font-family: var(--schrift-titel); font-size: 1.3rem; }
+.rechtstext p + p { margin-top: 8px; }
+.zurueck { display: inline-block; margin-bottom: 24px; font-weight: 600; }
+
+/* ---------- 9 WhatsApp-Knopf ---------- */
+.wa-knopf {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 30;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px;
+  border-radius: 999px;
+  background: #25d366;
+  color: #08331a;              /* dunkle Schrift: auf dem WhatsApp-Grün besser lesbar als Weiß */
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 4px 14px rgba(22, 34, 46, .3);
+}
+.wa-knopf:hover { background: #3fe285; }
+.wa-knopf svg { flex: none; }
+/* Auf dem Handy nur das Symbol; der Text bleibt für Vorleseprogramme erhalten */
+.wa-knopf span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (min-width: 640px) {
+  .wa-knopf { padding: 12px 20px 12px 14px; }
+  .wa-knopf span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+
+/* ---------- 10 Bewerberliste (liste.php) ---------- */
+.liste-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+.liste-kopf h1 { font-family: var(--schrift-titel); font-size: 2rem; text-transform: uppercase; }
+.reiter { display: flex; gap: 8px; margin-bottom: 16px; }
+.reiter a { padding: 8px 14px; border: 1px solid var(--tinte); border-radius: 4px; font-weight: 600; text-decoration: none; }
+.reiter a[aria-current="page"] { background: var(--tinte); color: #fff; }
+.tabelle-rahmen { overflow-x: auto; background: var(--flaeche); border: 1px solid var(--linie); border-radius: 6px; }
+.tabelle { width: 100%; border-collapse: collapse; font-size: .92rem; }
+.tabelle th, .tabelle td { padding: 10px 12px; border-bottom: 1px solid var(--linie); text-align: left; vertical-align: top; }
+.tabelle th { background: var(--tinte); color: #fff; font-weight: 600; white-space: nowrap; }
+.tabelle tbody tr:hover { background: #f7f9fb; }
+.tabelle td.lang { min-width: 220px; white-space: pre-line; }
+.tabelle td.eng { white-space: nowrap; }
+.knopf--klein { padding: 6px 12px; font-size: .85rem; }
+.knopf--hell { background: transparent; border: 1px solid var(--tinte); }
+.knopf--hell:hover { background: var(--grund); }
+.loeschen { background: transparent; border: 0; padding: 0; color: #b3261e; font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.anmeldung { max-width: 380px; }
+.liste-info { margin-bottom: 16px; }
+.vorschau { margin-top: 24px; }
